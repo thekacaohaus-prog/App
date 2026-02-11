@@ -1,30 +1,213 @@
-import { StyleSheet } from 'react-native';
+import { useSQLiteContext } from 'expo-sqlite';
+import { useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Text, View } from '@/components/Themed';
+import { Text as ThemedText, View as ThemedView } from '@/components/Themed';
+
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+function padMonth(m: number): string {
+  return String(m).padStart(2, '0');
+}
 
 export default function SalesScreen() {
+  const db = useSQLiteContext();
+  const now = new Date();
+  const [month, setMonth] = useState(now.getMonth() + 1);
+  const [year, setYear] = useState(now.getFullYear());
+  const [totalOrders, setTotalOrders] = useState<number | null>(null);
+  const [totalRevenue, setTotalRevenue] = useState<number | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [pickerVisible, setPickerVisible] = useState(false);
+
+  const loadSales = useCallback(async () => {
+    setLoading(true);
+    const yearStr = String(year);
+    const monthStr = padMonth(month);
+    const countRow = await db.getFirstAsync<{ count: number }>(
+      `SELECT COUNT(*) AS count FROM orders
+       WHERE strftime('%Y', order_date) = ? AND strftime('%m', order_date) = ?`,
+      yearStr,
+      monthStr
+    );
+    const sumRow = await db.getFirstAsync<{ total: number }>(
+      `SELECT COALESCE(SUM(price), 0) AS total FROM orders
+       WHERE strftime('%Y', order_date) = ? AND strftime('%m', order_date) = ?`,
+      yearStr,
+      monthStr
+    );
+    setTotalOrders(countRow?.count ?? 0);
+    setTotalRevenue(sumRow?.total ?? 0);
+    setLoading(false);
+  }, [db, month, year]);
+
+  useEffect(() => {
+    loadSales();
+  }, [loadSales]);
+
+  const yearMin = now.getFullYear() - 2;
+  const yearMax = now.getFullYear() + 1;
+  const years = Array.from({ length: yearMax - yearMin + 1 }, (_, i) => yearMin + i);
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Sales</Text>
-      <Text style={styles.subtitle}>Monthly sales and revenue will appear here.</Text>
-    </View>
+    <ThemedView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <ThemedText style={styles.label}>Period</ThemedText>
+        <Pressable
+          style={styles.periodButton}
+          onPress={() => setPickerVisible(true)}
+        >
+          <ThemedText style={styles.periodText}>
+            {MONTHS[month - 1]} {year}
+          </ThemedText>
+          <ThemedText style={styles.periodArrow}>▼</ThemedText>
+        </Pressable>
+
+        {loading ? (
+          <ActivityIndicator size="large" style={styles.loader} />
+        ) : (
+          <ThemedView style={styles.stats}>
+            <ThemedView style={styles.statCard}>
+              <ThemedText style={styles.statLabel}>Total orders</ThemedText>
+              <ThemedText style={styles.statValue}>{totalOrders ?? 0}</ThemedText>
+            </ThemedView>
+            <ThemedView style={styles.statCard}>
+              <ThemedText style={styles.statLabel}>Total revenue</ThemedText>
+              <ThemedText style={styles.statValue}>₹{(totalRevenue ?? 0).toFixed(2)}</ThemedText>
+            </ThemedView>
+          </ThemedView>
+        )}
+      </ScrollView>
+
+      <Modal visible={pickerVisible} transparent animationType="fade">
+        <Pressable style={styles.modalBackdrop} onPress={() => setPickerVisible(false)}>
+          <ThemedView style={styles.modalBox}>
+            <ThemedText style={styles.modalTitle}>Select month & year</ThemedText>
+            <ScrollView style={styles.pickerScroll} keyboardShouldPersistTaps="handled">
+              <ThemedText style={styles.pickerSectionLabel}>Month</ThemedText>
+              {MONTHS.map((m, i) => (
+                <Pressable
+                  key={m}
+                  style={[styles.pickerRow, month === i + 1 && styles.pickerRowSelected]}
+                  onPress={() => setMonth(i + 1)}
+                >
+                  <ThemedText>{m}</ThemedText>
+                  {month === i + 1 && <ThemedText style={styles.pickerCheck}>✓</ThemedText>}
+                </Pressable>
+              ))}
+              <ThemedText style={[styles.pickerSectionLabel, styles.pickerSectionLabelTop]}>Year</ThemedText>
+              {years.map((y) => (
+                <Pressable
+                  key={y}
+                  style={[styles.pickerRow, year === y && styles.pickerRowSelected]}
+                  onPress={() => setYear(y)}
+                >
+                  <ThemedText>{y}</ThemedText>
+                  {year === y && <ThemedText style={styles.pickerCheck}>✓</ThemedText>}
+                </Pressable>
+              ))}
+            </ScrollView>
+            <Pressable style={styles.modalDone} onPress={() => setPickerVisible(false)}>
+              <ThemedText style={styles.doneText}>Done</ThemedText>
+            </Pressable>
+          </ThemedView>
+        </Pressable>
+      </Modal>
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  container: { flex: 1 },
+  content: { padding: 16, paddingBottom: 32 },
+  label: {
+    fontSize: 14,
+    fontWeight: '600',
+    marginBottom: 8,
+  },
+  periodButton: {
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.15)',
+    marginBottom: 24,
+  },
+  periodText: { fontSize: 17 },
+  periodArrow: { fontSize: 12, opacity: 0.6 },
+  loader: { marginTop: 24 },
+  stats: { gap: 16 },
+  statCard: {
+    padding: 20,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.08)',
+  },
+  statLabel: {
+    fontSize: 14,
+    opacity: 0.8,
+    marginBottom: 4,
+  },
+  statValue: {
+    fontSize: 28,
+    fontWeight: '700',
+  },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'center',
+    padding: 24,
   },
-  title: {
-    fontSize: 22,
-    fontWeight: 'bold',
+  modalBox: {
+    borderRadius: 12,
+    padding: 16,
+    maxHeight: '70%',
   },
-  subtitle: {
-    fontSize: 16,
-    marginTop: 8,
-    opacity: 0.7,
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    marginBottom: 12,
     textAlign: 'center',
+  },
+  pickerScroll: { maxHeight: 320 },
+  pickerSectionLabel: {
+    fontSize: 13,
+    fontWeight: '600',
+    textTransform: 'uppercase',
+    opacity: 0.7,
+    marginTop: 8,
+    marginBottom: 4,
+  },
+  pickerSectionLabelTop: { marginTop: 16 },
+  pickerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+  },
+  pickerRowSelected: {
+    backgroundColor: 'rgba(47, 149, 220, 0.15)',
+  },
+  pickerCheck: {
+    fontWeight: '700',
+    color: '#2f95dc',
+  },
+  modalDone: {
+    marginTop: 16,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  doneText: {
+    fontSize: 16,
+    color: '#2f95dc',
+    fontWeight: '600',
   },
 });
