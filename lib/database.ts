@@ -94,3 +94,19 @@ export async function initDatabase(db: SQLiteDatabase): Promise<void> {
   // Mark migration as done
   await db.execAsync(`PRAGMA user_version = ${DATABASE_VERSION}`);
 }
+
+/**
+ * Deletes all orders and order types, then re-seeds default order types.
+ * Use for "Clear all data" in Settings.
+ */
+export async function clearAllData(db: SQLiteDatabase): Promise<void> {
+  await db.runAsync('DELETE FROM orders');
+  await db.runAsync('DELETE FROM order_types');
+  for (let i = 0; i < DEFAULT_ORDER_TYPES.length; i++) {
+    await db.runAsync(
+      'INSERT INTO order_types (name, sort_order) VALUES (?, ?)',
+      DEFAULT_ORDER_TYPES[i],
+      i
+    );
+  }
+}

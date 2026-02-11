@@ -1,5 +1,6 @@
 import * as LocalAuthentication from 'expo-local-authentication';
 import { useRouter } from 'expo-router';
+import Storage from 'expo-sqlite/kv-store';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -12,6 +13,8 @@ import {
 
 // Replace with your own bakery image (e.g. require('@/assets/images/login-bg.jpg'))
 const LOGIN_BACKGROUND = require('@/assets/images/splash-icon.png');
+
+const BIOMETRIC_KEY = 'biometricEnabled';
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -50,7 +53,22 @@ export default function LoginScreen() {
   };
 
   useEffect(() => {
-    runBiometric();
+    let cancelled = false;
+    (async () => {
+      try {
+        const value = await Storage.getItem(BIOMETRIC_KEY);
+        if (value === 'false' && !cancelled) {
+          router.replace('/(tabs)');
+          return;
+        }
+      } catch {
+        // default: use biometric
+      }
+      if (!cancelled) runBiometric();
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
