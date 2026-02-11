@@ -1,6 +1,6 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { useRouter } from 'expo-router';
-import Storage from 'expo-sqlite/kv-store';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -56,7 +56,7 @@ export default function LoginScreen() {
     let cancelled = false;
     (async () => {
       try {
-        const value = await Storage.getItem(BIOMETRIC_KEY);
+        const value = await AsyncStorage.getItem(BIOMETRIC_KEY);
         if (value === 'false' && !cancelled) {
           router.replace('/(tabs)');
           return;

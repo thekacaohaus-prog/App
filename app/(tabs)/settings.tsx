@@ -1,6 +1,6 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSQLiteContext } from 'expo-sqlite';
-import Storage from 'expo-sqlite/kv-store';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -25,7 +25,7 @@ export default function SettingsScreen() {
 
   const loadPref = useCallback(async () => {
     try {
-      const value = await Storage.getItem(BIOMETRIC_KEY);
+      const value = await AsyncStorage.getItem(BIOMETRIC_KEY);
       setBiometricOn(value !== 'false');
     } catch {
       setBiometricOn(true);
@@ -40,7 +40,7 @@ export default function SettingsScreen() {
 
   const onBiometricToggle = async (value: boolean) => {
     setBiometricOn(value);
-    await Storage.setItem(BIOMETRIC_KEY, value ? 'true' : 'false');
+    await AsyncStorage.setItem(BIOMETRIC_KEY, value ? 'true' : 'false');
   };
 
   const handleClearData = () => {
