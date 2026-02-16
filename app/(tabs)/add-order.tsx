@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 
 import { Text as ThemedText, View as ThemedView } from '@/components/Themed';
+import Colors from '@/constants/Colors';
 import type { OrderType } from '@/lib/database';
 
 function formatDate(date: Date): string {
@@ -297,8 +298,8 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
+    borderColor: Colors.light.border,
+    borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 16,
@@ -314,8 +315,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
+    borderColor: Colors.light.border,
+    borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 12,
     backgroundColor: '#fff',
@@ -330,14 +331,14 @@ const styles = StyleSheet.create({
   },
   dateDisplay: {
     borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 8,
+    borderColor: Colors.light.border,
+    borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 12,
-    backgroundColor: 'rgba(0,0,0,0.03)',
+    backgroundColor: '#fdf8f1',
   },
   submitButton: {
-    backgroundColor: '#2f95dc',
+    backgroundColor: Colors.light.tint,
     marginTop: 24,
     paddingVertical: 14,
     borderRadius: 8,
@@ -355,9 +356,10 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   modalContent: {
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 16,
     maxHeight: '70%',
+    backgroundColor: '#fdf8f1',
   },
   modalTitle: {
     fontSize: 18,
@@ -377,11 +379,11 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   modalOptionSelected: {
-    backgroundColor: 'rgba(47, 149, 220, 0.15)',
+    backgroundColor: 'rgba(92, 54, 33, 0.08)',
   },
   modalCheck: {
     fontWeight: '700',
-    color: '#2f95dc',
+    color: Colors.light.tint,
   },
   modalCancel: {
     marginTop: 12,
@@ -390,6 +392,6 @@ const styles = StyleSheet.create({
   },
   cancelText: {
     fontSize: 16,
-    color: '#2f95dc',
+    color: Colors.light.tint,
   },
 });

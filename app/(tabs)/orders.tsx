@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 
 import { Text as ThemedText, View as ThemedView } from '@/components/Themed';
+import Colors from '@/constants/Colors';
 import type { OrderType } from '@/lib/database';
 
 interface OrderRow {
@@ -188,7 +189,13 @@ export default function OrdersScreen() {
   const selectedOrderType = orderTypes.find((t) => t.id === editOrderTypeId);
 
   const renderOrderCard = (order: OrderRow) => (
-    <ThemedView key={order.id} style={styles.card}>
+    <ThemedView
+      key={order.id}
+      style={[
+        styles.card,
+        order.status === 'pending' ? styles.cardPending : styles.cardCompleted,
+      ]}
+    >
       <View style={styles.cardMain}>
         <ThemedText style={styles.cardName}>{order.customer_name}</ThemedText>
         <ThemedText style={styles.cardMeta}>
@@ -199,7 +206,7 @@ export default function OrdersScreen() {
       <View style={styles.cardActions}>
         {order.status === 'pending' && (
           <Pressable style={styles.btnComplete} onPress={() => handleMarkComplete(order)}>
-            <Text style={styles.btnCompleteText}>Complete</Text>
+            <Text style={styles.btnCompleteText}>Mark done</Text>
           </Pressable>
         )}
         <Pressable style={styles.btnEdit} onPress={() => openEditModal(order)}>
@@ -384,42 +391,51 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   card: {
-    borderRadius: 10,
+    borderRadius: 16,
     padding: 14,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.08)',
+    borderColor: Colors.light.border,
+    backgroundColor: '#fdf8f1',
+  },
+  cardPending: {
+    borderLeftWidth: 4,
+    borderLeftColor: Colors.light.warning,
+  },
+  cardCompleted: {
+    borderLeftWidth: 4,
+    borderLeftColor: Colors.light.success,
   },
   cardMain: { marginBottom: 10 },
-  cardName: { fontSize: 17, fontWeight: '600' },
-  cardMeta: { fontSize: 14, opacity: 0.8, marginTop: 2 },
-  cardPrice: { fontSize: 16, fontWeight: '600', marginTop: 4 },
+  cardName: { fontSize: 17, fontWeight: '700', color: Colors.light.text },
+  cardMeta: { fontSize: 14, color: Colors.light.muted, marginTop: 2 },
+  cardPrice: { fontSize: 16, fontWeight: '700', marginTop: 6, color: Colors.light.text },
   cardActions: {
     flexDirection: 'row',
     gap: 8,
     flexWrap: 'wrap',
   },
   btnComplete: {
-    backgroundColor: '#2e7d32',
+    backgroundColor: Colors.light.success,
     paddingVertical: 8,
     paddingHorizontal: 14,
-    borderRadius: 8,
+    borderRadius: 20,
   },
   btnCompleteText: { color: '#fff', fontSize: 14, fontWeight: '600' },
   btnEdit: {
-    backgroundColor: 'rgba(47, 149, 220, 0.2)',
+    backgroundColor: 'rgba(92, 54, 33, 0.08)',
     paddingVertical: 8,
     paddingHorizontal: 14,
     borderRadius: 8,
   },
-  btnEditText: { color: '#2f95dc', fontSize: 14, fontWeight: '600' },
+  btnEditText: { color: Colors.light.tint, fontSize: 14, fontWeight: '600' },
   btnDelete: {
     paddingVertical: 8,
     paddingHorizontal: 14,
     borderRadius: 8,
-    backgroundColor: 'rgba(200,60,60,0.15)',
+    backgroundColor: 'rgba(192,57,43,0.08)',
   },
-  btnDeleteText: { color: '#c0392b', fontSize: 14, fontWeight: '600' },
+  btnDeleteText: { color: Colors.light.danger, fontSize: 14, fontWeight: '600' },
   modalBackdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
@@ -437,8 +453,8 @@ const styles = StyleSheet.create({
   label: { fontSize: 14, fontWeight: '600', marginBottom: 6, marginTop: 10 },
   input: {
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
+    borderColor: Colors.light.border,
+    borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 16,
@@ -451,8 +467,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
+    borderColor: Colors.light.border,
+    borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 12,
     backgroundColor: '#fff',
@@ -469,17 +485,17 @@ const styles = StyleSheet.create({
   cancelBtnText: { color: '#666', fontSize: 16 },
   modalSaveBtn: {
     flex: 1,
-    backgroundColor: '#2f95dc',
+    backgroundColor: Colors.light.tint,
     paddingVertical: 12,
-    borderRadius: 8,
+    borderRadius: 10,
     alignItems: 'center',
   },
   saveBtnText: { color: '#fff', fontSize: 16, fontWeight: '600' },
   pickerModalContent: {
     marginHorizontal: 24,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: '#fdf8f1',
   },
   pickerModalTitle: { fontSize: 18, fontWeight: '700', marginBottom: 12, textAlign: 'center', color: '#000' },
   pickerOption: {
@@ -490,8 +506,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderRadius: 8,
   },
-  pickerOptionSelected: { backgroundColor: 'rgba(47, 149, 220, 0.15)' },
-  modalCheck: { fontWeight: '700', color: '#2f95dc' },
+  pickerOptionSelected: { backgroundColor: 'rgba(92, 54, 33, 0.08)' },
+  modalCheck: { fontWeight: '700', color: Colors.light.tint },
   pickerCancel: { marginTop: 12, paddingVertical: 12, alignItems: 'center' },
-  cancelText: { fontSize: 16, color: '#2f95dc' },
+  cancelText: { fontSize: 16, color: Colors.light.tint },
 });

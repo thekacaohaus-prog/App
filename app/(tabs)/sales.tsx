@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Text as ThemedText, View as ThemedView } from '@/components/Themed';
+import Colors from '@/constants/Colors';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -134,9 +135,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 14,
     paddingHorizontal: 16,
-    borderRadius: 10,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.15)',
+    borderColor: Colors.light.border,
+    backgroundColor: '#fdf8f1',
     marginBottom: 24,
   },
   periodText: { fontSize: 17 },
@@ -145,9 +147,10 @@ const styles = StyleSheet.create({
   stats: { gap: 16 },
   statCard: {
     padding: 20,
-    borderRadius: 12,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.08)',
+    borderColor: Colors.light.border,
+    backgroundColor: '#fdf8f1',
   },
   statLabel: {
     fontSize: 14,
@@ -157,6 +160,7 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: 28,
     fontWeight: '700',
+    color: Colors.light.text,
   },
   modalBackdrop: {
     flex: 1,
@@ -165,9 +169,10 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   modalBox: {
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 16,
     maxHeight: '70%',
+    backgroundColor: '#fdf8f1',
   },
   modalTitle: {
     fontSize: 18,
@@ -194,11 +199,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   pickerRowSelected: {
-    backgroundColor: 'rgba(47, 149, 220, 0.15)',
+    backgroundColor: 'rgba(92, 54, 33, 0.08)',
   },
   pickerCheck: {
     fontWeight: '700',
-    color: '#2f95dc',
+    color: Colors.light.tint,
   },
   modalDone: {
     marginTop: 16,
@@ -207,7 +212,7 @@ const styles = StyleSheet.create({
   },
   doneText: {
     fontSize: 16,
-    color: '#2f95dc',
+    color: Colors.light.tint,
     fontWeight: '600',
   },
 });

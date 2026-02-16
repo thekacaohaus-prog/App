@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 
 import { Text as ThemedText, View as ThemedView } from '@/components/Themed';
+import Colors from '@/constants/Colors';
 import { clearAllData } from '@/lib/database';
 
 const BIOMETRIC_KEY = 'biometricEnabled';
@@ -70,13 +71,13 @@ export default function SettingsScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <ThemedText style={styles.sectionLabel}>Security</ThemedText>
         <View style={styles.row}>
-          <FontAwesome name="fingerprint" size={20} color="#2f95dc" style={styles.rowIcon} />
+          <FontAwesome name="fingerprint" size={20} color={Colors.light.tint} style={styles.rowIcon} />
           <ThemedText style={styles.rowTitle}>Biometric login</ThemedText>
           {!loadingPref && (
             <Switch
               value={biometricOn}
               onValueChange={onBiometricToggle}
-              trackColor={{ false: '#ccc', true: '#2f95dc' }}
+              trackColor={{ false: '#ccc', true: Colors.light.tint }}
               thumbColor="#fff"
             />
           )}
@@ -91,7 +92,7 @@ export default function SettingsScreen() {
           onPress={() => router.push('/order-types')}
           android_ripple={{ color: 'rgba(0,0,0,0.06)' }}
         >
-          <FontAwesome name="list" size={20} color="#2f95dc" style={styles.rowIcon} />
+          <FontAwesome name="list" size={20} color={Colors.light.tint} style={styles.rowIcon} />
           <ThemedText style={styles.rowTitle}>Manage order types</ThemedText>
           <ThemedText style={styles.rowArrow}>›</ThemedText>
         </Pressable>
@@ -105,7 +106,7 @@ export default function SettingsScreen() {
           onPress={handleClearData}
           android_ripple={{ color: 'rgba(200,60,60,0.1)' }}
         >
-          <FontAwesome name="trash-o" size={20} color="#c0392b" style={styles.rowIcon} />
+          <FontAwesome name="trash-o" size={20} color={Colors.light.danger} style={styles.rowIcon} />
           <ThemedText style={styles.dangerRowTitle}>Clear all data</ThemedText>
           <ThemedText style={styles.rowArrow}>›</ThemedText>
         </Pressable>
@@ -134,8 +135,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 14,
     paddingHorizontal: 12,
-    borderRadius: 10,
-    backgroundColor: 'rgba(0,0,0,0.03)',
+    borderRadius: 12,
+    backgroundColor: '#fdf8f1',
   },
   rowIcon: { marginRight: 12 },
   rowTitle: { flex: 1, fontSize: 17 },
@@ -147,7 +148,7 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   dangerRow: {
-    backgroundColor: 'rgba(200,60,60,0.06)',
+    backgroundColor: 'rgba(192,57,43,0.06)',
   },
   dangerRowTitle: {
     flex: 1,
