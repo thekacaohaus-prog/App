@@ -24,7 +24,7 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.heroTextBlock}>
-          <Text style={styles.greeting}>Good Morning, Jasnain</Text>
+          <Text style={styles.greeting}>Hello Jasnain</Text>
           <Text style={styles.dateText}>{dateString}</Text>
         </View>
       </View>
