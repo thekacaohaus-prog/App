@@ -257,7 +257,7 @@ export default function AddOrderScreen() {
                   setOrderTypeModalVisible(false);
                 }}
               >
-                <ThemedText>{ot.name}</ThemedText>
+                <ThemedText style={styles.modalOptionLabel}>{ot.name}</ThemedText>
                 {selectedOrderType?.id === ot.id && (
                   <ThemedText style={styles.modalCheck}>✓</ThemedText>
                 )}
@@ -374,6 +374,10 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 12,
     borderRadius: 8,
+  },
+  modalOptionLabel: {
+    color: '#000',
+    fontSize: 16,
   },
   modalOptionPressed: {
     opacity: 0.7,
