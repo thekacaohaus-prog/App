@@ -95,7 +95,7 @@ export default function SalesScreen() {
                   style={[styles.pickerRow, month === i + 1 && styles.pickerRowSelected]}
                   onPress={() => setMonth(i + 1)}
                 >
-                  <ThemedText>{m}</ThemedText>
+                  <ThemedText style={styles.pickerItemText}>{m}</ThemedText>
                   {month === i + 1 && <ThemedText style={styles.pickerCheck}>✓</ThemedText>}
                 </Pressable>
               ))}
@@ -106,7 +106,7 @@ export default function SalesScreen() {
                   style={[styles.pickerRow, year === y && styles.pickerRowSelected]}
                   onPress={() => setYear(y)}
                 >
-                  <ThemedText>{y}</ThemedText>
+                  <ThemedText style={styles.pickerItemText}>{y}</ThemedText>
                   {year === y && <ThemedText style={styles.pickerCheck}>✓</ThemedText>}
                 </Pressable>
               ))}
@@ -133,6 +133,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     marginBottom: 8,
+    color: Colors.light.text,
   },
   periodButton: {
     flexDirection: 'row',
@@ -146,8 +147,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#fdf8f1',
     marginBottom: 24,
   },
-  periodText: { fontSize: 17 },
-  periodArrow: { fontSize: 12, opacity: 0.6 },
+  periodText: {
+    fontSize: 17,
+    color: Colors.light.text,
+  },
+  periodArrow: {
+    fontSize: 12,
+    opacity: 0.6,
+    color: Colors.light.muted,
+  },
   loader: { marginTop: 24 },
   stats: { gap: 16 },
   statCard: {
@@ -192,6 +200,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textTransform: 'uppercase',
     opacity: 0.7,
+    color: Colors.light.muted,
     marginTop: 8,
     marginBottom: 4,
   },
@@ -206,6 +215,10 @@ const styles = StyleSheet.create({
   },
   pickerRowSelected: {
     backgroundColor: 'rgba(92, 54, 33, 0.08)',
+  },
+  pickerItemText: {
+    fontSize: 16,
+    color: Colors.light.text,
   },
   pickerCheck: {
     fontWeight: '700',
