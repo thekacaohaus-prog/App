@@ -122,8 +122,13 @@ export default function SalesScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
-  content: { padding: 16, paddingBottom: 32 },
+  container: {
+    flex: 1,
+    backgroundColor: Colors.light.background,
+    paddingHorizontal: 20,
+    paddingTop: 18,
+  },
+  content: { paddingBottom: 32 },
   label: {
     fontSize: 14,
     fontWeight: '600',
@@ -154,7 +159,8 @@ const styles = StyleSheet.create({
   },
   statLabel: {
     fontSize: 14,
-    opacity: 0.8,
+    color: Colors.light.muted,
+    opacity: 1,
     marginBottom: 4,
   },
   statValue: {
