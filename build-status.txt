@@ -1,0 +1,18 @@
+﻿
+Builds for @jas_k/kacao-haus-app:
+
+ID                       2a4fe011-3603-41e7-8a91-26fc5427d8b9
+Platform                 Android
+Status                   errored
+Profile                  preview
+Distribution             internal
+SDK Version              54.0.0
+Version                  1.0.0
+Version code             1
+Commit                   3fec6d482f7c48a5efa26b1ca38e75be08b88046
+Logs                     https://expo.dev/accounts/jas_k/projects/kacao-haus-app/builds/2a4fe011-3603-41e7-8a91-26fc5427d8b9
+Application Archive URL  null
+Build Artifacts URL      null
+Started at               25/2/2026, 4:14:52 pm
+Finished at              25/2/2026, 4:15:56 pm
+Started by               jas_k

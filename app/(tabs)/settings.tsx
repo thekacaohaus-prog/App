@@ -1,7 +1,7 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useSQLiteContext } from 'expo-sqlite';
 import { useRouter } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
@@ -71,7 +71,7 @@ export default function SettingsScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <ThemedText style={styles.sectionLabel}>Security</ThemedText>
         <View style={styles.row}>
-          <FontAwesome name="fingerprint" size={20} color={Colors.light.tint} style={styles.rowIcon} />
+          <FontAwesome name="hand-o-up" size={20} color={Colors.light.tint} style={styles.rowIcon} />
           <ThemedText style={styles.rowTitle}>Biometric login</ThemedText>
           {!loadingPref && (
             <Switch
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fdf8f1',
   },
   rowIcon: { marginRight: 12 },
-  rowTitle: { flex: 1, fontSize: 17 },
+  rowTitle: { flex: 1, fontSize: 17, color: Colors.light.text },
   rowArrow: { fontSize: 22, opacity: 0.5 },
   rowHint: {
     fontSize: 13,

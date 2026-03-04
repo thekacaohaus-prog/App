@@ -1,6 +1,6 @@
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
 
 import { Text as ThemedText, View as ThemedView } from '@/components/Themed';
 import Colors from '@/constants/Colors';
@@ -124,7 +124,7 @@ export default function SalesScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.light.background,
+    backgroundColor: '#f7f2ea',
     paddingHorizontal: 20,
     paddingTop: 18,
   },
@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
     color: Colors.light.muted,
   },
   loader: { marginTop: 24 },
-  stats: { gap: 16 },
+  stats: { gap: 16, backgroundColor: '#f7f2ea' },
   statCard: {
     padding: 20,
     borderRadius: 18,

@@ -22,7 +22,8 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.jas_k.kacaohausapp"
     },
     "web": {
       "bundler": "metro",
@@ -39,6 +40,12 @@
     },
     "updates": {
       "enabled": false
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "aa720487-d438-4437-a1c2-a581c64fcfe5"
+      }
     }
   }
 }

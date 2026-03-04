@@ -1,0 +1,48 @@
+﻿node.exe : - Gathering 
+diagnostic 
+information...\ Gathering 
+diagnostic 
+information...| Gathering 
+diagnostic 
+information.../ Gathering 
+diagnostic 
+information...- Gathering 
+diagnostic 
+information...Γ£ö All 
+needed information 
+gathered!
+At C:\Users\91702\AppData\
+Roaming\npm\eas.ps1:24 
+char:5
++     & "node$exe"  "$base
+dir/node_modules/eas-cli/b
+in/run" $args
++     ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (-  
+   Gathering dia...atio   
+ n gathered!:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+
+  EAS CLI 18.0.5 environment info:
+    System:
+      OS: Windows 11 10.0.26200
+    Binaries:
+      Node: 24.11.1 - C:\Program Files\nodejs\node.EXE
+      npm: 11.6.2 - C:\Program Files\nodejs\npm.CMD
+    Utilities:
+      Git: 2.52.0.
+    npmPackages:
+      expo: ~54.0.33 => 54.0.33 
+      react: 19.1.0 => 19.1.0 
+      react-dom: 19.1.0 => 19.1.0 
+      react-native: 0.81.5 => 0.81.5 
+      react-native-web: ~0.21.0 => 0.21.2
+    Project workflow: managed
+

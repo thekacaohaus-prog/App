@@ -1,0 +1,3 @@
+﻿Starting Metro Bundler
+Android node_modules\expo-router\entry.js ΓûôΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæ  9.0% (3/7)
+Android node_modules\expo-router\entry.js ΓûôΓûôΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæΓûæ 16.0% ( 41/106)

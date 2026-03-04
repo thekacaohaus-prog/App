@@ -42,9 +42,10 @@ const DEFAULT_ORDER_TYPES = [
  * Creates tables if they don't exist and seeds order_types on first run.
  */
 export async function initDatabase(db: SQLiteDatabase): Promise<void> {
-  const { user_version: currentVersion } = await db.getFirstAsync<{ user_version: number }>(
+  const result = await db.getFirstAsync<{ user_version: number }>(
     'PRAGMA user_version'
   );
+  const currentVersion = result?.user_version ?? 0;
 
   if (currentVersion >= DATABASE_VERSION) {
     return;
