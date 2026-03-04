@@ -1,0 +1,7 @@
+# Exclude non-essential files from EAS build archive
+build-status.txt
+eas-diag.txt
+export-log.txt
+tsc-errors.txt
+dist/
+.expo/
